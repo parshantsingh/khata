@@ -1,0 +1,23 @@
+# Secrets: never upload these
+.env
+.env.*
+# Allow the sample file, because it has no real secrets
+!.env.example
+
+# Python files created automatically
+.venv/
+__pycache__/
+*.py[cod]
+
+# Test and code check files
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django files created while running
+/staticfiles/
+/media/
+
+# Editor settings
+.vscode/
