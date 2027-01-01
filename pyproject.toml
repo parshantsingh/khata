@@ -7,3 +7,29 @@ dependencies = [
     "django-environ>=0.14.0",
     "psycopg[binary]>=3.3.11",
 ]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+# Django writes migrations itself, so we don't restyle them
+extend-exclude = ["**/migrations/*.py"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # basic style errors
+    "F",   # real bugs: unused imports, undefined names
+    "I",   # import order
+    "B",   # common bug patterns
+    "UP",  # old syntax that has a newer form
+    "DJ",  # Django mistakes
+    "S",   # security problems
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Split settings need "import *" to copy the shared values
+"config/settings/*.py" = ["F403"]
