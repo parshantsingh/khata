@@ -24,6 +24,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # Our apps
+    "users",
 ]
 
 MIDDLEWARE = [
@@ -56,6 +58,9 @@ TEMPLATES = [
 
 # One URL holds the host, port, user, password and database name
 DATABASES = {"default": env.db("DATABASE_URL")}
+
+# Our own user model: people log in with email
+AUTH_USER_MODEL = "users.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
